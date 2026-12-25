@@ -37,7 +37,13 @@ A telephone carries only the middle of a sound, from about 300 to 3,000 hertz.
 [`telephone.js`](../src/sound/telephone.js) puts everything through two filters that do the same, and the tune
 becomes hold music. The keys are real ones: each is two notes at once, one for its row and one for its column.
 
-## 5. For somebody who can't see it
+## 5. The line is bored
+
+The people in line fidget: they yawn, tap a foot, change ears or sit down. [`bored.js`](../src/picture/bored.js) has one
+small function for each, which redraws a few squares. What everybody does is worked out from the clock, so nothing has
+to be remembered from one picture to the next. If your computer asks for less motion, they stand still.
+
+## 6. For somebody who can't see it
 
 Everything on the screen is a picture, and a screen reader can't read a picture. So
 [`machine/index.js`](../src/machine/index.js) also writes the questions and answers into a part of the page that is
@@ -46,5 +52,6 @@ read out. It leaves out each step that the line takes, because nobody could bear
 ## Things to try
 
 1. Write a question of your own.
-2. Change `LAST_PLACE`, run `npm test`, and see how long people would hold.
-3. Take out the two filters, and hear what the music was.
+2. Give the line another thing to do in `bored.js`.
+3. Change `LAST_PLACE`, run `npm test`, and see how long people would hold.
+4. Take out the two filters, and hear what the music was.

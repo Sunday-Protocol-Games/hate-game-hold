@@ -41,12 +41,14 @@ export class Pen {
 
   text(text, column, row, color) {
     this.context.font = FONT;
-    this.context.textBaseline = 'middle';
     this.context.fillStyle = colors[color];
+    // A font's own middle is not the middle of its capitals, and these are all capitals.
+    const capitals = this.context.measureText('H').actualBoundingBoxAscent;
+    const y = Math.round((row + 0.5) * CELL_HEIGHT + capitals / 2);
     // One at a time, so that they stay in their columns whatever the font does.
     for (const [index, character] of [...text].entries()) {
       const x = (column + index) * CELL_WIDTH;
-      this.context.fillText(character, x, (row + 0.5) * CELL_HEIGHT + 1);
+      this.context.fillText(character, x, y);
     }
   }
 

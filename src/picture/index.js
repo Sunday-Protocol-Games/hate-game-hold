@@ -5,15 +5,16 @@ import { front, minutesAndSeconds, screen as words } from '../../content/words.j
 import { dale } from '../../content/figures.js';
 import { drawNumber } from './digits.js';
 import { Line } from './line.js';
-import { Pen, WIDTH } from './pen.js';
+import { COLUMNS, Pen, WIDTH, wrap } from './pen.js';
 
+const HEADER_ROW = -0.05; // the middle of its bar, which is taller than a row
 const ESTIMATE_SECONDS = 19;
 const DALE_SIZE = 13;
 
 /** Returns a function that draws a call on `canvas`. It draws the whole page every time. */
-export function createPicture(canvas) {
+export function createPicture(canvas, isStill = () => false) {
   const pen = new Pen(canvas);
-  const line = new Line();
+  const line = new Line(isStill);
 
   return function draw(call, { started, now }) {
     pen.clear();
@@ -27,9 +28,9 @@ export function createPicture(canvas) {
 }
 
 function drawHeader(pen, { seconds }, started) {
-  pen.bar(0, 'B');
-  pen.text(words.page, 1, 0, 'Y');
-  if (started) pen.right(clock(seconds), 0, 'W');
+  pen.bar(-0.35, 'B', 1.6);
+  pen.text(words.page, 1, HEADER_ROW, 'Y');
+  if (started) pen.right(clock(seconds), HEADER_ROW, 'W');
 }
 
 function clock(seconds) {
@@ -49,11 +50,15 @@ function drawOpening(pen) {
 function drawWaiting(pen, call) {
   const isAsking = Boolean(call.question);
   pen.centered(words.youAre, 1.4, 'C');
-  drawNumber(pen, call.place, WIDTH / 2, 70, 20, isAsking ? 'C' : 'Y');
+  drawNumber(pen, call.place, WIDTH / 2, 73, 20, isAsking ? 'C' : 'Y');
   pen.centered(words.inLine, 6.4, 'C');
 
-  if (isAsking) pen.bar(7.7, 'R', 2.8);
-  pen.paragraph(call.said, 8.1, isAsking ? 'W' : 'G');
+  if (isAsking) {
+    pen.bar(7.7, 'R', 2.8);
+    pen.paragraph(call.said, 9.1 - wrap(call.said, COLUMNS - 2).length / 2, 'W');
+  } else {
+    pen.paragraph(call.said, 8.1, 'G');
+  }
 
   const estimate = Math.floor(call.seconds / ESTIMATE_SECONDS) % words.estimates.length;
   if (call.dialed) pen.centered(`${words.dialed} ${call.dialed}`, 11, 'M');
@@ -63,7 +68,7 @@ function drawWaiting(pen, call) {
 function drawDale(pen, call) {
   const isTalking = call.stage === 'answer';
   pen.figure(dale, WIDTH / 2 - (dale[0].length * DALE_SIZE) / 2, 262, DALE_SIZE);
-  pen.bar(9.8, 'B');
+  pen.bar(9.6, 'B', 1.4);
   pen.centered(words.dale, 9.8, 'W');
   pen.paragraph(call.said, 11.2, isTalking ? 'G' : 'Y');
   if (isTalking) return;

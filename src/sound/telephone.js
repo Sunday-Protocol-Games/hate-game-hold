@@ -8,7 +8,8 @@ const LOWEST = 300; // hertz
 const HIGHEST = 3000;
 const VOLUME = 0.5;
 
-// Every key on a telephone is two notes at once: one for its row, and one for its column.
+// Every key on a telephone is two notes at once: one for its row, and one for its column. These are the
+// real ones (ITU-T Q.23), so a telephone held up to the speaker would dial what you press.
 const ROW_TONES = [697, 770, 852, 941];
 const COLUMN_TONES = [1209, 1336, 1477];
 const PAD = ['123', '456', '789', '*0#'];

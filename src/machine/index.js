@@ -32,7 +32,8 @@ export class Machine {
     this.#parts = { pad, status, onEnd };
     this.#soundWanted = sound;
     const picture = document.createElement('canvas');
-    this.draw = createPicture(picture);
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    this.draw = createPicture(picture, () => calm.matches);
     this.glass = createGlass(screen, picture);
     this.#listen();
     this.#say(spoken.opening);

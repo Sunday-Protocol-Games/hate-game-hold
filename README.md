@@ -10,7 +10,7 @@
 You have a simple question, and there are 46 people ahead of you.
 
 This is a game about waiting on hold. The music goes around, the line gets shorter, and now and then it gets longer. If
-you look at another tab, you go to the back. It takes about seven minutes, and somebody does answer. For mature
+you look at another tab, you go to the back. It takes about seven minutes, and somebody does answer. For (im)mature
 audiences, 13 and up.
 
 It's one of the games of the tabletop roleplaying game
