@@ -1,0 +1,75 @@
+<!doctype html>
+<!-- Copyright 2026 Sunday Protocol Games -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hold, Please. A game about waiting on hold</title>
+    <meta
+      name="description"
+      content="A free game from Humans &amp; Tax Evasion. You have a simple question, and there are 46 people ahead of you."
+    />
+    <link rel="stylesheet" href="style.css" />
+    <!-- tools/build.js adds a preload for every module here. -->
+    <script type="module" src="src/page.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Hold, Please <small>A Humans &amp; Tax Evasion Adventure</small></h1>
+        <button type="button" id="sound" aria-pressed="true">Sound</button>
+        <button type="button" id="glass" aria-pressed="true">Glass</button>
+      </header>
+
+      <div class="face">
+        <canvas
+          id="screen"
+          role="img"
+          aria-label="A page of television text, with your place in line. Everything that you need from it is also read out."
+        ></canvas>
+      </div>
+
+      <div class="panel">
+        <div id="pad" role="group" aria-label="Telephone keys">
+          <button type="button" data-key="1">1</button>
+          <button type="button" data-key="2">2</button>
+          <button type="button" data-key="3">3</button>
+          <button type="button" data-key="4">4</button>
+          <button type="button" data-key="5">5</button>
+          <button type="button" data-key="6">6</button>
+          <button type="button" data-key="7">7</button>
+          <button type="button" data-key="8">8</button>
+          <button type="button" data-key="9">9</button>
+          <button type="button" data-key="*" aria-label="Star: my place in line">*</button>
+          <button type="button" data-key="0">0</button>
+          <button type="button" data-key="#" aria-label="Pound">#</button>
+        </div>
+        <button type="button" id="print" hidden>Print your certificate</button>
+      </div>
+
+      <footer>
+        <p>
+          It takes about seven minutes, and no telephone. The number keys on a keyboard work too.
+        </p>
+        <p>
+          Malebolge Brands, Inc.* &nbsp;*Has never been reached for comment. It’s still on hold.
+          &nbsp;<a href="https://humansandtaxevasion.com/arcade/">Humans &amp; Tax Evasion</a>
+        </p>
+      </footer>
+    </main>
+    <div id="status" role="status"></div>
+
+    <section id="certificate" hidden>
+      <h2>Certificate of Holding</h2>
+      <p>This is to say that</p>
+      <p class="name"></p>
+      <p>held for <b id="time"></b>, and was answered, by Dale.</p>
+      <p id="note"></p>
+      <p class="small">
+        Hold, Please is a game from Humans &amp; Tax Evasion. This certificate isn’t good for
+        anything. https://humansandtaxevasion.com
+      </p>
+    </section>
+  </body>
+</html>
