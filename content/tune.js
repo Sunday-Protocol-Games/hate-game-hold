@@ -1,4 +1,4 @@
-// Copyright 2026 Sunday Protocol Games. All rights reserved: see LICENSE.md.
+// Copyright 2027 Sunday Protocol Games. All rights reserved: see LICENSE.md.
 
 // Eight bars that never end. Each number is a note, as on a MIDI keyboard, 0 is a rest, and there are
 // eight steps to a bar. It's our own tune, and we're sorry.

@@ -1,4 +1,4 @@
-// Copyright 2026 Sunday Protocol Games
+// Copyright 2027 Sunday Protocol Games
 // SPDX-License-Identifier: Apache-2.0
 
 // The number in the middle of the screen is made of blocks, five rows of three to a digit. Each row is
