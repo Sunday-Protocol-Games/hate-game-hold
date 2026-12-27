@@ -24,6 +24,17 @@ It's one of the games of the tabletop roleplaying game
   <img src="art/dale.png" alt="A demon named Dale says: Thank you for holding. What was it about?" width="312">
 </p>
 
+## The manual
+
+<p align="center">
+  <img src="art/manual.jpg" alt="Pages of the manual. A smiling man holds a red telephone, with a gray beard that reaches the carpet and a very large snail on the sofa beside him. A history of holding, in pictures. The snail travels toward one lit window at night, with a lantern on its shell. The white pages, in which everybody is called Mr. Abernathy" width="940">
+</p>
+
+There's a [manual](manual/hold-please-manual.pdf), as there used to be one in the box, and a
+[booklet](manual/hold-please-manual-booklet.pdf) of it to print, fold and staple. A telephone company made it, so it won't
+let you read it in order: each page sends you to another. Begin at the cover, and do as you're told. Page 11 has the hold
+music, in case you'd like to play it yourself.
+
 ## Run it
 
 You need [Node.js](https://nodejs.org) 22 or later. There is nothing to install.
@@ -48,6 +59,7 @@ The code is meant to be read. It's plain JavaScript, with no framework, no game 
 | `src/machine/` | The keys, the loop, and what a screen reader is told               |
 | `content/`     | The writing, the figures and the tune                              |
 | `art/`         | The box, the logos and the screenshots                             |
+| `manual/`      | The printed manual, to read or to fold                             |
 | `test/`        | Holds for several hundred calls, politely, silently and very badly |
 
 ## Rules for changing it
