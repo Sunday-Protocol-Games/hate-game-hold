@@ -14,12 +14,14 @@ const REST_AFTER = 900; // milliseconds, so that the last key doesn't start anot
 /**
  * Runs the call in any cabinet that has the parts for it: a canvas, a `pad` with a button for each
  * key, and `status`, which a screen reader reads out. `createGlass` puts the picture on the canvas.
+ * `awake` is for a page where somebody has already pressed something to get here, so that the sound
+ * needn't wait for another press.
  */
 export class Machine {
   #parts;
   #call = new Call();
   #started = false;
-  #hidden = document.hidden;
+  #held = false; // by whoever has opened a menu over it
   #endedAt = 0;
   #lastFrameAt = 0;
   #frame = 0;
@@ -28,7 +30,7 @@ export class Machine {
   #listeners = new AbortController();
   #wasAsking = false;
 
-  constructor({ screen, createGlass, pad, status, onEnd = () => {}, sound = true }) {
+  constructor({ screen, createGlass, pad, status, onEnd = () => {}, sound = true, awake = false }) {
     this.#parts = { pad, status, onEnd };
     this.#soundWanted = sound;
     const picture = document.createElement('canvas');
@@ -36,6 +38,7 @@ export class Machine {
     this.draw = createPicture(picture, () => calm.matches);
     this.glass = createGlass(screen, picture);
     this.#listen();
+    if (awake && sound) this.#sound.start();
     this.#say(spoken.opening);
     this.#frame = requestAnimationFrame((now) => this.#runFrame(now));
   }
@@ -52,7 +55,28 @@ export class Machine {
   setSound(on) {
     this.#soundWanted = on;
     if (!on) this.#sound.stop();
-    else if (this.#started) this.#sound.start();
+    else this.#sound.start();
+    if (this.#paused) this.#sound.pause();
+  }
+
+  /**
+   * For a menu that opens over the call. Time stops, and the sound, and nothing that's pressed is the
+   * call's, until `pause(false)`. It isn't looking away, so nobody loses a place in line for it.
+   */
+  pause(on) {
+    if (this.#held === on) return;
+    this.#held = on;
+    this.#settle();
+  }
+
+  get #paused() {
+    return this.#held || document.hidden;
+  }
+
+  #settle() {
+    if (this.#paused) this.#sound.pause();
+    else this.#sound.resume();
+    this.#lastFrameAt = performance.now();
   }
 
   stop() {
@@ -86,17 +110,12 @@ export class Machine {
 
   /** The clock stops while nobody is looking, and the line does not forgive it. */
   #lookAway() {
-    this.#hidden = document.hidden;
-    if (this.#hidden) {
-      this.#sound.pause();
-      if (this.#started) this.#call.leave();
-    } else {
-      this.#sound.resume();
-      this.#lastFrameAt = performance.now();
-    }
+    if (document.hidden && this.#started && !this.#held) this.#call.leave();
+    this.#settle();
   }
 
   #press(key) {
+    if (this.#held) return;
     if (!this.#started || this.#call.isOver) {
       this.#begin();
       this.#sound.key(key);
@@ -119,7 +138,7 @@ export class Machine {
   #runFrame(now) {
     this.#frame = requestAnimationFrame((next) => this.#runFrame(next));
     const elapsed = now - this.#lastFrameAt;
-    if (this.#hidden || elapsed < FRAME - 2) return;
+    if (this.#paused || elapsed < FRAME - 2) return;
     this.#lastFrameAt = now;
 
     const call = this.#call;
