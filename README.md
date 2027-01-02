@@ -85,7 +85,7 @@ The code is under the [Apache License 2.0](LICENSE-APACHE-2.0.txt). The writing,
 not licensed. [LICENSE.md](LICENSE.md) says which files are which. The typeface is VT323, by Peter Hull, under the
 [SIL Open Font License](fonts/OFL-vt323.txt).
 
-AI tools helped to make the code and the pictures, under a human's direction.
+AI tools helped to make the code, the pictures, the words and the music, under a human's direction.
 
 ---
 
